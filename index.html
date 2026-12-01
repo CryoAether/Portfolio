@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lachlan Black | Software & Systems Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #d0d4d4;
+      --surface: #ffffff;
+      --text: #111827;
+      --text-muted: #475569;
+      --border: #a7c3cd;
+      --card-bg: #eef4f6;
+      --accent: #16a34a;
+      --accent-soft: #dcfce7;
+      --accent-text: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+/* Sticky Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #383838;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    } 
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Fira Code', monospace;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.82);
+      cursor: pointer;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Full-Screen Hero */
+    .hero-fullscreen {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 18vh 1.5rem 3rem;
+      background-color: #0b0f17;
+      background-image:
+        linear-gradient(to bottom, rgba(11, 15, 23, 0.58), rgba(11, 15, 23, 0.78)),
+        url('assets/background.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      scroll-margin-top: 64px;
+    }
+
+    .hero-content {
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-family: 'Fira Code', monospace;
+      font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.96rem, 1.5vw, 1.1rem);
+      color: #e5e7eb;
+      max-width: 620px;
+      margin-bottom: 1.75rem;
+      font-weight: 400;
+    }
+
+    .hero-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.55rem 0.95rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .hero-links a:hover {
+      border-color: #4ade80;
+      background: rgba(17, 24, 39, 0.82);
+      transform: translateY(-1px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      background: rgba(11, 15, 23, 0.55);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .scroll-hint:hover {
+      color: #4ade80;
+      background: rgba(11, 15, 23, 0.8);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    .tab-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Scrollable Page Sections */
+    .page-section {
+      padding-top: 4rem;
+      scroll-margin-top: 64px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Original 2-Column Card Width with Shorter Full-Bleed Image Container */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.75rem;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      nav {
+        gap: 1.1rem;
+      }
+      .about-layout {
+        flex-direction: column !important;
+        align-items: center !important;
+      }
+    }
+
+  .project-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .project-thumb-turbine {
+      object-position: center 22%;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.14);
+    }
+
+    .project-thumb-container {
+      width: 100%;
+      height: 190px;
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .project-thumb-top {
+      object-position: top center;
+    }
+    
+
+    .thumb-fallback {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: #6b7280;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .project-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.55;
+    }
+
+    /* Resume Tab */
+    .resume-frame {
+      width: 100%;
+      height: 820px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+    }
+
+    /* About Tab */
+    .about-text {
+      font-size: 0.98rem;
+      color: #374151;
+      margin-bottom: 1.1rem;
+    }
+
+    .about-contact-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .about-contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .about-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.88rem;
+    }
+
+    .about-contact-item a {
+      color: var(--accent-text);
+      text-decoration: none;
+    }
+
+    .about-contact-item a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#home" class="brand" onclick="navigateSection('home', event)">lachlan<span>.</span>black</a>
+      <nav>
+        <button class="nav-btn active" data-nav="home" onclick="navigateSection('home')">Home</button>
+        <button class="nav-btn" data-nav="experience" onclick="navigateSection('experience')">Experience</button>
+        <button class="nav-btn" data-nav="projects" onclick="navigateSection('projects')">Projects</button>
+        <button class="nav-btn" data-nav="resume" onclick="switchTab('resume')">Resume</button>
+        <button class="nav-btn" data-nav="about" onclick="switchTab('about')">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTINUOUS SCROLLING MAIN PAGE (HOME -> EXPERIENCE -> PROJECTS) -->
+  <main id="main-feed" class="tab-pane active">
+    <!-- FULL-SCREEN HOME SECTION -->
+    <section id="home" class="hero-fullscreen">
+      <div class="hero-content">
+        <h1 class="hero-title">Hi, I'm Lachlan Black!</h1>
+        <p class="hero-sub">
+          Undergraduate Student at Duke University studying Computer Science, with an interest in hardware and energy.
+        </p>
+        <div class="hero-links">
+          <a href="https://github.com/CryoAether" target="_blank" rel="noopener noreferrer" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/lachlan-black-duke/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:lachlan.black@duke.edu" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            Email
+          </a>
+        </div>
+      </div>
+
+      <a href="#experience" class="scroll-hint" onclick="navigateSection('experience', event)">
+        <span>scroll</span>
+        <span>↓</span>
+      </a>
+    </section>
+
+    <div class="container">
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience" class="page-section">
+        <div class="section-header">
+          <h2 class="section-title">Experience</h2>
+          <span class="section-sub">Click any card for technical breakdown</span>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Experience 1: Winds of Change -->
+          <a href="projects/wind-turbine-control.html" class="project-card">
+            <div class="project-thumb-container" style="background-color: #ffffff;">
+<img
+                src="assets/turbine.jpg"
+                alt="Winds of Change Turbine Control & Telemetry"
+                class="project-thumb project-thumb-turbine"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <span class="thumb-fallback" style="display: none;">[ Winds of Change ]</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Winds of Change</h3>
+              <p class="project-desc">
+                PID Dump-Load Voltage Regulation, RS485 Modbus Sensor Polling, Analog Voltage Sensing, MQTT Telemetry
+              </p>
+            </div>
+          </a>
+
+          <!-- Experience 2: Duke GRACE Lab -->
+          <a href="projects/grace-lab.html" class="project-card">
+            <div class="project-thumb-container" style="background-color: #0f172a;">
+              <img
+                src="assets/electricity.png"
+                alt="Duke GRACE Lab Solar Forecasting & Data Pipelines"
+                class="project-thumb project-thumb-top"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <span class="thumb-fallback" style="display: none; color: #94a3b8;">[ Duke GRACE Lab ]</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Duke GRACE Lab</h3>
+              <p class="project-desc">
+                NASA POWER Weather Ingestion, Chunked Polars &amp; Xarray Pipelines, LSTM &amp; PINN Solar Forecasting
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="projects" class="page-section">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <span class="section-sub">Click any card for architecture &amp; code</span>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Project 1: Fleet Telemetry -->
+          <a href="projects/fleet-telemetry.html" class="project-card">
+            <div class="project-thumb-container" style="background-color: #0b0f17;">
+              <img
+                src="assets/image.jpeg"
+                alt="Distributed Fleet Telemetry & Streaming Pipeline"
+                class="project-thumb"
+              />
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Distributed Fleet Telemetry Pipeline</h3>
+              <p class="project-desc">
+                MAVLink Radio Telemetry Bridge, Partitioned Kafka Ingestion, Fault Detection, WebSocket Fleet Dashboard
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 2: Urban Canopy Viewer -->
+          <a href="projects/canopy-viewer.html" class="project-card">
+            <div class="project-thumb-container" style="background-color: #f9f9fb;">
+              <img
+                src="assets/canopy.png"
+                alt="How Green Is Your Town? Urban Canopy Viewer"
+                class="project-thumb"
+              />
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Urban Canopy &amp; Change Viewer</h3>
+              <p class="project-desc">
+                Sentinel-2 COG Streaming, NDVI Canopy Calculation, Boundary Polygon Masking, PostGIS Spatial Caching
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 3: UAV Flight Controller -->
+          <a href="projects/uav-flight-controller.html" class="project-card">
+            <div class="project-thumb-container">
+              <img
+                src="assets/drone.png"
+                alt="Autonomous UAV & Flight Controller"
+                class="project-thumb"
+              />
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Autonomous UAV &amp; Flight Controller</h3>
+              <p class="project-desc">
+                C++ Flight Loop, Mahony Quaternion &amp; Kalman Sensor Fusion, SPI IMU &amp; I2C Barom, DShot600 Motor Control
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 4: Stealth Web Scraper -->
+          <a href="projects/stealth-scraper.html" class="project-card">
+            <div class="project-thumb-container">
+              <img
+                src="assets/image_1.png"
+                alt="Stealth Web Scraper & Listing Viewer"
+                class="project-thumb"
+              />
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Stealth Web Scraper &amp; Listing Viewer</h3>
+              <p class="project-desc">
+                Headless Browser Listing Crawler, Automated Spec Normalization &amp; Deduplication, Searchable Market Viewer
+              </p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- RESUME TAB -->
+  <main id="resume" class="tab-pane">
+    <div class="tab-container">
+      <div class="section-header">
+        <h2 class="section-title">Resume</h2>
+        <span class="section-sub"><a href="assets/Lachlan_Black_Resume_SWE.pdf" target="_blank" style="color: var(--accent-text); text-decoration: none;">Open PDF in new tab ↗</a></span>
+      </div>
+      <iframe src="assets/Lachlan_Black_Resume_SWE.pdf" class="resume-frame" title="Lachlan Black Resume">
+        <p>Your browser does not support PDF embedding. <a href="assets/Lachlan_Black_Resume_SWE.pdf">Click here to download the resume directly.</a></p>
+      </iframe>
+    </div>
+  </main>
+
+  <!-- ABOUT TAB -->
+  <main id="about" class="tab-pane">
+    <div class="tab-container">
+      <div class="about-layout" style="display: flex; align-items: flex-start; gap: 2.5rem;">
+        <div class="about-avatar-container" style="width: 260px; height: 260px; min-width: 260px; min-height: 260px; border-radius: 50%; overflow: hidden; border: 4px solid #e5e7eb; box-shadow: 0 6px 18px rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: center; background: #f3f4f6; flex-shrink: 0;">
+          <img src="assets/lachlan.JPG" alt="Lachlan Black" class="about-avatar" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;" />
+        </div>
+
+        <div class="about-content">
+          <h2 class="section-title" style="margin-bottom: 1rem;">About Me</h2>
+          <p class="about-text">
+            I grew up in Monterey, California surfing, camping, and hiking along the Big Sur coast. I'm currently a junior at Duke University studying Computer Science with an Innovation &amp; Entrepreneurship Certificate, spending Fall 2026 on exchange at the University of Edinburgh.
+          </p>
+          <p class="about-text">
+            I enjoy working close to the hardware and data layer—whether that's debugging SPI/RS485 buses on a custom flight controller or wind turbine, building high-throughput streaming pipelines, or turning raw satellite imagery into fast web tools. Outside of class and coding, you'll usually find me boxing, bouldering, playing club rugby, or tearing down engines and working on cars.
+          </p>
+
+          <div class="about-contact-label">Get in touch:</div>
+          <ul class="about-contact-list">
+            <li class="about-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <a href="mailto:lachlan.black@duke.edu">lachlan.black@duke.edu</a>
+            </li>
+            <li class="about-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              <a href="https://github.com/CryoAether" target="_blank" rel="noopener noreferrer">github.com/CryoAether</a>
+            </li>
+            <li class="about-contact-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <a href="https://www.linkedin.com/in/lachlan-black-duke/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lachlan-black-duke</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function setActiveNav(key) {
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      const btn = document.querySelector(`.nav-btn[data-nav="${key}"]`);
+      if (btn) btn.classList.add('active');
+    }
+
+    function navigateSection(sectionId, event) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.getElementById('main-feed').classList.add('active');
+      setActiveNav(sectionId);
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${sectionId}`);
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      setActiveNav(tabId);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      history.replaceState(null, '', `#${tabId}`);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!document.getElementById('main-feed').classList.contains('active')) return;
+      const scrollPos = window.scrollY + 180;
+      const projTop = document.getElementById('projects').offsetTop;
+      const expTop = document.getElementById('experience').offsetTop;
+
+      if (scrollPos >= projTop) {
+        setActiveNav('projects');
+      } else if (scrollPos >= expTop) {
+        setActiveNav('experience');
+      } else {
+        setActiveNav('home');
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['resume', 'about'].includes(hash)) {
+        switchTab(hash);
+      } else if (['experience', 'projects'].includes(hash)) {
+        navigateSection(hash);
+      } else if (hash === 'portfolio') {
+        navigateSection('projects');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Canopy & Change Viewer | Lachlan Black</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; color: #111827; background: #ffffff; line-height: 1.65; }
+    a.back-btn { font-family: 'Fira Code', monospace; text-decoration: none; color: #16a34a; font-size: 0.9rem; font-weight: 500; }
+    a.back-btn:hover { text-decoration: underline; }
+    h1 { font-family: 'Fira Code', monospace; margin: 1.5rem 0 0.5rem 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { font-family: 'Fira Code', monospace; color: #6b7280; font-size: 0.85rem; margin-bottom: 2rem; }
+    .hero-img { width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08); margin-bottom: 2rem; display: block; }
+    h2 { font-family: 'Fira Code', monospace; font-size: 1.25rem; margin: 2.25rem 0 0.75rem 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; }
+    p { margin-bottom: 1.15rem; color: #374151; font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.5rem; color: #374151; font-size: 0.95rem; }
+    li { margin-bottom: 0.6rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 14px; text-align: left; }
+    th { background-color: #f9fafb; font-family: 'Fira Code', monospace; font-weight: 600; }
+    .metric-callout { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .metric-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; }
+    .metric-val { font-family: 'Fira Code', monospace; font-size: 1.35rem; font-weight: 600; color: #15803d; }
+    .metric-lbl { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <a href="../index.html#portfolio" class="back-btn">← Back to Projects</a>
+  <h1>How Green Is Your Town? — Urban Canopy &amp; Change Viewer</h1>
+  <div class="meta">Tech: Python, FastAPI, Rasterio, OpenCV, PostgreSQL/PostGIS, React, TypeScript</div>
+
+  <img src="../assets/demo.gif" alt="Urban Canopy Split-Screen Comparison Viewer" class="hero-img" />
+
+  <h2>Overview</h2>
+  <p>
+    A full-stack geospatial web app that lets you type in any town, city, or coordinate worldwide and compare its summer tree and foliage coverage between 2017 and 2026. Instead of downloading multi-gigabyte Sentinel-2 scenes, the backend fetches only the exact bounding-box tiles needed over HTTP/2 range requests, masks out clouds, water, and unincorporated land outside city limits, and serves a split-screen slider in React.
+  </p>
+
+
+
+  <h2>How It Works</h2>
+  <ul>
+    <li><strong>Geocoding &amp; Administrative Boundary Extraction:</strong> Resolves user queries via OpenStreetMap Nominatim (with Photon fallback) to pull the municipal boundary polygon, framing a 2:1 aspect-ratio viewport and guarding against country-scale queries.</li>
+    <li><strong>Windowed Sentinel-2 COG Streaming:</strong> Queries Microsoft Planetary Computer STAC APIs for low-cloud summer scenes across the two years, then uses Rasterio across thread pools to read only the required Red (<code>B04</code>), NIR (<code>B08</code>), and Scene Classification (<code>SCL</code>) windows.</li>
+    <li><strong>Radiometric Harmonization &amp; Paired Pixel Comparison:</strong> Accounts for ESA's Processing Baseline 04.00 digital-number offset so each years reflectance values are directly comparable, then intersects cloud-free land pixels across both years before computing foliage percentage.
+    <li><strong>Polygon Rasterization &amp; OpenCV Contouring:</strong> Rasterizes the city's GeoJSON perimeter onto the target grid so surrounding farmland or ocean doesn't skew municipal canopy stats, and draws clean boundary contours onto the rendered PNG layers.</li>
+    <li><strong>Two-Tier PostgreSQL/PostGIS Cache:</strong> Checks a composite unique B-tree index on <code>(query_key, baseline_year, target_year)</code> before hitting external geocoders, and falls back to a GiST-indexed <code>ST_Contains</code> spatial lookup so alias searches (like <em>"Durham"</em> vs. <em>"Durham, NC"</em>) return in milliseconds.</li>
+  </ul>
+
+  <h2>NDVI Classification Thresholds</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Surface Class</th>
+        <th>NDVI Range</th>
+        <th>Interpretation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Water / Cloud / Masked</td>
+        <td><code>&lt;= 0.08</code> or SCL masked</td>
+        <td>Excluded from denominator so seasonal water levels or clouds don't distort stats</td>
+      </tr>
+      <tr>
+        <td>Impervious / Urban / Bare Ground</td>
+        <td><code>0.08 – 0.36</code></td>
+        <td>Roads, rooftops, gravel, and dry non-foliage surfaces</td>
+      </tr>
+      <tr>
+        <td>Active Foliage &amp; Tree Canopy</td>
+        <td><code>&gt;= 0.36</code></td>
+        <td>Urban tree canopy, parks, and dense summer vegetation counted toward coverage</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

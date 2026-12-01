@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stealth Web Scraper & Listing Viewer | Lachlan Black</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; color: #111827; background: #ffffff; line-height: 1.65; }
+    a.back-btn { font-family: 'Fira Code', monospace; text-decoration: none; color: #16a34a; font-size: 0.9rem; font-weight: 500; }
+    a.back-btn:hover { text-decoration: underline; }
+    h1 { font-family: 'Fira Code', monospace; margin: 1.5rem 0 0.5rem 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { font-family: 'Fira Code', monospace; color: #6b7280; font-size: 0.85rem; margin-bottom: 2rem; }
+    .hero-img { width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08); margin-bottom: 2rem; display: block; }
+    h2 { font-family: 'Fira Code', monospace; font-size: 1.25rem; margin: 2.25rem 0 0.75rem 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; }
+    p { margin-bottom: 1.15rem; color: #374151; font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.5rem; color: #374151; font-size: 0.95rem; }
+    li { margin-bottom: 0.6rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1.15rem; border-radius: 10px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="../index.html#portfolio" class="back-btn">← Back to Projects</a>
+  <h1>Stealth Web Scraper &amp; Listing Viewer</h1>
+  <div class="meta">Tech: Python, Playwright, BeautifulSoup, pandas, Flask</div>
+
+  <img
+    src="../assets/image_1.png"
+    alt="Stealth Web Scraper & Listing Viewer Interface"
+    class="hero-img"
+  />
+
+  <h2>Overview</h2>
+  <p>
+    Shopping for used motorcycles across multiple marketplaces meant dealing with clunky search filters, duplicate reposts, and sites that block standard HTTP clients. I built a Python scraper and local Flask viewer to collect listings automatically, clean messy seller text into structured columns, and filter deals by price-to-mileage in one place.
+  </p>
+
+  <h2>How It Works</h2>
+  <ul>
+    <li><strong>Browser Context &amp; Anti-Bot Evasion:</strong> Used Playwright with persistent browser contexts, randomized viewport/user-agent profiles, human-like scroll pacing, and request jitter so dynamic JavaScript listing pages render cleanly without triggering rate limits or CAPTCHA loops.</li>
+    <li><strong>Resilient HTML Parsing:</strong> Extracted listing cards and detail pages with BeautifulSoup using fallback CSS/attribute selectors so minor DOM layout tweaks don't break a full crawl.</li>
+    <li><strong>pandas Normalization &amp; Deduplication:</strong> Standardized inconsistent title strings (extracting model year, displacement, mileage, and clean/salvage title status via regex), dropped cross-posted duplicates, and flagged underpriced outliers relative to model-year medians.</li>
+    <li><strong>Flask Search &amp; Comparison UI:</strong> Built a lightweight Flask web interface on top of the cleaned dataset to sort by price, mileage, distance, and days-on-market without waiting on slow external site pagination.</li>
+  </ul>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860" style="background:#ffffff; font-family: &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;">
+  <defs>
+    <marker id="arrow-power" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c26d1f" />
+    </marker>
+    <marker id="arrow-comm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d6fa5" />
+    </marker>
+    <marker id="arrow-sense" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-ctrl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7e22ce" />
+    </marker>
+  </defs>
+
+  
+  <text x="48" y="54" font-size="26" font-weight="800" fill="#111827" letter-spacing="0.5">WIND TURBINE | SYSTEM ARCHITECTURE &amp; CONTROL MAP</text>
+  <text x="48" y="82" font-size="15" fill="#4b5563">Power path, 58V dump-load regulation, RS485 Modbus &amp; analog bus sensing, and MQTT telemetry</text>
+
+  
+  <g transform="translate(48, 108)" font-size="15" font-weight="600" fill="#374151">
+    <line x1="0" y1="8" x2="42" y2="8" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+    <text x="52" y="13">Power Path</text>
+
+    <line x1="185" y1="8" x2="227" y2="8" stroke="#1d6fa5" stroke-width="2.5" marker-end="url(#arrow-comm)" />
+    <text x="237" y="13">Communication Bus</text>
+
+    <line x1="435" y1="8" x2="477" y2="8" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-sense)" />
+    <text x="487" y="13">Voltage / Current Sensing</text>
+
+    <line x1="725" y1="8" x2="767" y2="8" stroke="#7e22ce" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrow-ctrl)" />
+    <text x="777" y="13">PWM / Control Signal</text>
+  </g>
+
+  
+  <text x="48" y="165" font-size="15" font-weight="800" fill="#b45309" letter-spacing="0.8">01 MAIN POWER PATH</text>
+
+  
+  <rect x="48" y="182" width="190" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="143" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Generator</text>
+
+  <line x1="238" y1="218" x2="328" y2="218" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="283" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">3-Phase AC</text>
+  <text x="283" y="211" text-anchor="middle" font-size="13" fill="#6b7280">U / V / W</text>
+
+  
+  <rect x="332" y="182" width="195" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="429" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">AC Rectifier</text>
+
+  
+  <line x1="527" y1="218" x2="635" y2="218" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="581" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#6b7280">DC Bus</text>
+  <text x="581" y="211" text-anchor="middle" font-size="13" fill="#6b7280">DC+ / DC−</text>
+  <circle cx="581" cy="218" r="5" fill="#c26d1f" />
+
+  
+  <rect x="639" y="182" width="210" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="744" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">MPPT Converter</text>
+
+  <line x1="849" y1="218" x2="935" y2="218" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="892" y="206" text-anchor="middle" font-size="13" fill="#6b7280">OUT+ / OUT−</text>
+
+  
+  <rect x="939" y="182" width="175" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="1026" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Breaker</text>
+
+  <line x1="1114" y1="218" x2="1195" y2="218" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="1154" y="206" text-anchor="middle" font-size="13" fill="#6b7280">+ / −</text>
+
+  
+  <rect x="1199" y="182" width="193" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="1295" y="224" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Downstream Load</text>
+
+  
+  <text x="48" y="305" font-size="15" font-weight="800" fill="#b45309" letter-spacing="0.8">02 BRAKING &amp; AUXILIARY POWER</text>
+
+  
+  <polyline points="581,218 581,290 429,290 429,324" fill="none" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="665" y="284" font-size="13" font-weight="600" fill="#6b7280">DC+ / DC− Bus Tap</text>
+
+  
+  <rect x="315" y="328" width="228" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="429" y="370" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Electronic Brake PCB</text>
+
+  
+  <line x1="429" y1="400" x2="429" y2="458" stroke="#c26d1f" stroke-width="2.5" marker-end="url(#arrow-power)" />
+  <text x="442" y="426" font-size="13" font-weight="600" fill="#6b7280">Switched DC Path</text>
+  <text x="442" y="443" font-size="13" fill="#6b7280">(58V Clamp)</text>
+
+  
+  <rect x="315" y="462" width="228" height="72" rx="10" fill="#fffbeb" stroke="#c26d1f" stroke-width="2.2" />
+  <text x="429" y="504" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Dump Load</text>
+
+  
+  <rect x="1152" y="328" width="240" height="72" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2.2" />
+  <text x="1272" y="370" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Auxiliary DC / DC</text>
+
+  
+  <text x="48" y="585" font-size="15" font-weight="800" fill="#15803d" letter-spacing="0.8">03 SENSING, COMMUNICATION &amp; CONTROL</text>
+
+  
+  <polyline points="581,290 581,555 153,555 153,604" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-sense)" />
+  <polyline points="581,555 770,555 770,604" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-sense)" />
+  <text x="365" y="547" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">DC-Link Voltage / Current Tap</text>
+
+  
+  <rect x="48" y="608" width="210" height="76" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" />
+  <text x="153" y="642" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">PZEM-017 Sensor</text>
+  <text x="153" y="664" text-anchor="middle" font-size="13" fill="#4b5563">DC Voltage &amp; Current</text>
+
+  
+  <rect x="48" y="728" width="210" height="76" rx="10" fill="#f0f9ff" stroke="#1d6fa5" stroke-width="2.2" />
+  <text x="153" y="762" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Anemometer</text>
+  <text x="153" y="784" text-anchor="middle" font-size="13" fill="#4b5563">Wind Speed (Modbus)</text>
+
+  
+  <polyline points="258,646 330,646 330,706 392,706" fill="none" stroke="#1d6fa5" stroke-width="2.5" marker-end="url(#arrow-comm)" />
+  <polyline points="258,766 330,766 330,706" fill="none" stroke="#1d6fa5" stroke-width="2.5" />
+  <text x="328" y="628" text-anchor="middle" font-size="13" font-weight="600" fill="#1d6fa5">Shared RS-485 A/B</text>
+  <text x="328" y="794" text-anchor="middle" font-size="13" font-weight="600" fill="#1d6fa5">Modbus RTU Bus</text>
+
+  
+  <rect x="396" y="668" width="210" height="76" rx="10" fill="#f0f9ff" stroke="#1d6fa5" stroke-width="2.2" />
+  <text x="501" y="702" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">RS485 Converter</text>
+  <text x="501" y="724" text-anchor="middle" font-size="13" fill="#4b5563">Modbus RTU ↔ UART</text>
+
+  
+  <rect x="665" y="608" width="210" height="76" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" />
+  <text x="770" y="642" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Analog Voltage Divider</text>
+  <text x="770" y="664" text-anchor="middle" font-size="13" fill="#4b5563">0–60V Bus → 0–3.3V ADC</text>
+
+  
+  <polyline points="875,646 925,646 925,688 966,688" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-sense)" />
+  <text x="920" y="636" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">ADC Sense</text>
+
+  
+  <polyline points="606,716 966,716" fill="none" stroke="#1d6fa5" stroke-width="2.5" marker-start="url(#arrow-comm)" marker-end="url(#arrow-comm)" />
+  <text x="770" y="738" text-anchor="middle" font-size="13" font-weight="600" fill="#1d6fa5">UART (TX ↔ RX + GND)</text>
+
+  
+  <rect x="970" y="668" width="185" height="76" rx="10" fill="#f0f9ff" stroke="#1d6fa5" stroke-width="2.5" />
+  <text x="1062" y="702" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">ESP32-S3</text>
+  <text x="1062" y="724" text-anchor="middle" font-size="13" fill="#4b5563">100 Hz FreeRTOS PID</text>
+
+  
+  <polyline points="1062,668 1062,364 547,364" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrow-ctrl)" />
+  <text x="805" y="354" text-anchor="middle" font-size="14" font-weight="700" fill="#7e22ce">100 Hz PWM Dump-Load Control</text>
+
+  
+  <line x1="1155" y1="706" x2="1225" y2="706" stroke="#1d6fa5" stroke-width="2.5" marker-start="url(#arrow-comm)" marker-end="url(#arrow-comm)" />
+  <text x="1190" y="684" text-anchor="middle" font-size="13" font-weight="600" fill="#1d6fa5">Wi-Fi / MQTT</text>
+  <text x="1190" y="726" text-anchor="middle" font-size="13" fill="#6b7280">10 Hz JSON</text>
+
+  
+  <rect x="1229" y="668" width="165" height="76" rx="10" fill="#f0f9ff" stroke="#1d6fa5" stroke-width="2.2" />
+  <text x="1311" y="702" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">Telemetry Client</text>
+  <text x="1311" y="724" text-anchor="middle" font-size="13" fill="#4b5563">ImGui / OpenGL</text>
+</svg>

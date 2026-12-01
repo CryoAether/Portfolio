@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Distributed Fleet Telemetry Pipeline | Lachlan Black</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; color: #111827; background: #ffffff; line-height: 1.65; }
+    a.back-btn { font-family: 'Fira Code', monospace; text-decoration: none; color: #16a34a; font-size: 0.9rem; font-weight: 500; }
+    a.back-btn:hover { text-decoration: underline; }
+    h1 { font-family: 'Fira Code', monospace; margin: 1.5rem 0 0.5rem 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { font-family: 'Fira Code', monospace; color: #6b7280; font-size: 0.85rem; margin-bottom: 2rem; }
+    .hero-img { width: 100%; border-radius: 12px; border: 1px solid #1f2937; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.12); margin-bottom: 2rem; display: block; }
+    h2 { font-family: 'Fira Code', monospace; font-size: 1.25rem; margin: 2.25rem 0 0.75rem 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; }
+    p { margin-bottom: 1.15rem; color: #374151; font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.5rem; color: #374151; font-size: 0.95rem; }
+    li { margin-bottom: 0.6rem; }
+    .metric-callout { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .metric-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; }
+    .metric-val { font-family: 'Fira Code', monospace; font-size: 1.35rem; font-weight: 600; color: #15803d; }
+    .metric-lbl { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; font-weight: 500; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1.15rem; border-radius: 10px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="../index.html#portfolio" class="back-btn">← Back to Projects</a>
+  <h1>Distributed Fleet Telemetry Pipeline</h1>
+  <div class="meta">Tech: Python, MAVLink, Apache Kafka, Redis, FastAPI, WebSockets, React</div>
+
+  <img
+    src="../assets/image1.png"
+    alt="Real-Time Stream Architecture & Window State Diagram"
+    class="hero-img"
+  />
+
+  <h2>Overview</h2>
+  <p>
+    When testing autonomous drones, serial logs on an SD card only tell you what went wrong after a crash. I built a ground-station telemetry pipeline that bridges binary MAVLink radio packets into Apache Kafka, runs rolling fault detection across a simulated 15-vehicle fleet, and pushes state updates and alerts to a React dashboard in real time.
+  </p>
+
+
+
+  <h2>Architecture &amp; Engineering Details</h2>
+  <ul>
+    <li><strong>MAVLink Ground-Radio Bridge:</strong> Wrote a Python MAVLink bridge that reads binary attitude, IMU, barometer, and battery frames over a long-range telemetry radio, normalizes them into typed schemas, and publishes keyed by <code>drone_id</code> so per-drone message ordering is preserved across 6 Kafka partitions.</li>
+    <li><strong>15-Drone Async Load Generator:</strong> Built an asynchronous load simulator capable of saturating the broker at 15,000+ events/sec with configurable battery sags, GPS dropouts, and rapid-descent faults to benchmark consumer lag.</li>
+    <li><strong>5-Second Rolling Window Anomaly Detection:</strong> Maintained per-vehicle sliding windows in Redis to compute vertical descent rates and voltage-drop slopes over trailing 5-second intervals, flagging faults in under 50 ms without slowing down the consumer group.</li>
+    <li><strong>Schema Validation &amp; Dead-Letter Routing:</strong> Validated incoming payloads before state updates and routed corrupt radio frames or out-of-range fields to a dedicated dead-letter topic so a single bad packet never stalls a partition consumer.</li>
+    <li><strong>FastAPI WebSocket &amp; Redis State Layer:</strong> Cached latest vehicle state in Redis for instant initial page loads and broadcast incremental updates and fault alerts over FastAPI WebSockets to a React/TypeScript map and telemetry view.</li>
+  </ul>
+
+</body>
+</html>

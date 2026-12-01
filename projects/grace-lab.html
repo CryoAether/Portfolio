@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRACE Lab — Duke GRACE Lab | Lachlan Black</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; color: #111827; background: #ffffff; line-height: 1.65; }
+    a.back-btn { font-family: 'Fira Code', monospace; text-decoration: none; color: #16a34a; font-size: 0.9rem; font-weight: 500; }
+    a.back-btn:hover { text-decoration: underline; }
+    h1 { font-family: 'Fira Code', monospace; margin: 1.5rem 0 0.5rem 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { font-family: 'Fira Code', monospace; color: #6b7280; font-size: 0.85rem; margin-bottom: 2rem; }
+    h2 { font-family: 'Fira Code', monospace; font-size: 1.25rem; margin: 2.25rem 0 0.75rem 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; }
+    p { margin-bottom: 1.15rem; color: #374151; font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.5rem; color: #374151; font-size: 0.95rem; }
+    li { margin-bottom: 0.6rem; }
+    .metric-callout { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .metric-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; }
+    .metric-val { font-family: 'Fira Code', monospace; font-size: 1.35rem; font-weight: 600; color: #15803d; }
+    .metric-lbl { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; font-weight: 500; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1.15rem; border-radius: 10px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="../index.html#portfolio" class="back-btn">← Back to Work &amp; Projects</a>
+  <h1>GRACE Lab</h1>
+  <div class="meta">Timeline: May 2026 – Jul 2026 | Tech: Python, Polars, Xarray, Dask, PyTorch, Docker, NASA POWER</div>
+
+  <h2>Overview</h2>
+  <p>
+    During Summer 2026 at Duke University's GRACE Lab, I worked on data pipelines and forecasting models measuring how weather forecast errors affect power grid dispatch and solar generation reliability. Multi-year gridded irradiance and temperature datasets were too large to load into memory all at once, so I rebuilt the ingestion and feature-extraction workflow around chunked Polars processing and containerized PyTorch pipelines.
+  </p>
+
+
+
+  <h2>Engineering &amp; Research Work</h2>
+  <ul>
+    <li><strong>NOAA to NASA POWER Ingestion Migration:</strong> Replaced legacy NOAA weather station pulls with automated NASA POWER API pipelines to standardize gridded solar irradiance, ambient temperature, and wind features across grid regions.</li>
+    <li><strong>Chunked Out-of-Core Processing with Polars &amp; Xarray:</strong> Eliminated out-of-memory crashes on multi-gigabyte CSV and NetCDF weather archives by reading small chunks into RAM with Polars, computing error-variance and ramp-rate features, and releasing buffers immediately—cutting end-to-end data latency by 60%.</li>
+    <li><strong>LSTM &amp; Physics-Informed Neural Network (PINN) Inference:</strong> Integrated PyTorch LSTMs and PINNs into automated inference pipelines to forecast solar irradiance and quantify temperature/irradiance error distributions for power system operations.</li>
+    <li><strong>Multi-Stage Docker CUDA Containers:</strong> Packaged Python, PyTorch, Xarray, and CUDA dependencies into reproducible multi-stage Docker images, cutting workstation and cluster setup from hours of dependency debugging to under 5 minutes.</li>
+    <li><strong>NASA POWER Summit &amp; Co-Authored Report:</strong> Co-authored <em>"Characterizing Weather Forecast Errors to Improve Power System Operations"</em> and presented our empirical variance analysis and forecasting results at the NASA POWER summit.</li>
+  </ul>
+
+</body>
+</html>

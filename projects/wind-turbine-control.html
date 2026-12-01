@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wind Turbine Control & Telemetry | Lachlan Black</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; max-width: 820px; margin: 0 auto; padding: 3rem 1.5rem; color: #111827; background: #ffffff; line-height: 1.65; }
+    a.back-btn { font-family: 'Fira Code', monospace; text-decoration: none; color: #16a34a; font-size: 0.9rem; font-weight: 500; }
+    a.back-btn:hover { text-decoration: underline; }
+    h1 { font-family: 'Fira Code', monospace; margin: 1.5rem 0 0.5rem 0; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { font-family: 'Fira Code', monospace; color: #6b7280; font-size: 0.85rem; margin-bottom: 2rem; }
+    .hero-img { width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08); margin-bottom: 2rem; display: block; }
+    h2 { font-family: 'Fira Code', monospace; font-size: 1.25rem; margin: 2.25rem 0 0.75rem 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.4rem; }
+    p { margin-bottom: 1.15rem; color: #374151; font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; margin-bottom: 1.5rem; color: #374151; font-size: 0.95rem; }
+    li { margin-bottom: 0.6rem; }
+    .metric-callout { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .metric-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.25rem; }
+    .metric-val { font-family: 'Fira Code', monospace; font-size: 1.35rem; font-weight: 600; color: #15803d; }
+    .metric-lbl { font-size: 0.78rem; color: #6b7280; text-transform: uppercase; font-weight: 500; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1.15rem; border-radius: 10px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <a href="../index.html#portfolio" class="back-btn">← Back to Projects</a>
+  <h1>Winds of Change</h1>
+  <div class="meta">Timeline: Sep 2026 – Present | Tech: C++, FreeRTOS, ESP32-S3, RS485 Modbus, MQTT, OpenGL</div>
+
+  <img
+    src="../assets/image.jpeg"
+    alt="Winds of Change Turbine Control & Telemetry"
+    class="hero-img"
+    onerror="this.style.display='none';"
+  />
+
+  <h2>Overview</h2>
+  <p>
+    On the controls team for Winds of Change in Edinburgh, I wrote the embedded C++ firmware that keeps our wind turbine's DC bus safe during high-wind gusts and streams live electrical and aerodynamic telemetry to our ground station. When wind speed spikes, open-circuit turbine voltage can climb past what the grid can tolerate—so the controller has to react in milliseconds while keeping network I/O from blocking the control loop.
+  </p>
+
+
+  <h2>How It Works</h2>
+  <ul>
+    <li><strong>Dual-Core FreeRTOS Separation:</strong> Split real-time hardware control and Wi-Fi/MQTT networking across separate FreeRTOS tasks on the ESP32-S3 so broker reconnects or packet retries never stall the control loop.</li>
+    <li><strong>100 Hz PID Dump-Load Regulation:</strong> Sampled bus voltage and current at 100 Hz and modulated a resistive dump load via PWM whenever bus voltage approached the 58V limit, protecting downstream power electronics without abrupt mechanical braking.</li>
+    <li><strong>RS485 Modbus Sensor Polling:</strong> Polled PZEM-017 DC power meters and an ultrasonic anemometer over a half-duplex RS485 bus, handling framing timeouts and CRC validation cleanly.</li>
+    <li><strong>Thread-Safe Live Tuning &amp; Telemetry:</strong> Guarded PID gains, voltage thresholds, and E-stop states with FreeRTOS mutexes so operators can push new parameters over Mosquitto MQTT while the 10 Hz JSON telemetry stream feeds an ImGui/OpenGL dashboard.</li>
+    <li><strong>Python Fault Emulator:</strong> Built an offline Python MQTT publisher that replays synthetic wind gusts, sensor dropouts, and over-voltage ramps so we can test UI alerts and state transitions without spinning up the physical rig.</li>
+  </ul>
+
+<h2>Hardware &amp; Control Architecture</h2>
+  <p>
+    End-to-end signal and power flow from the 3-phase generator and rectifier through the 58V PWM dump-load brake, RS485 Modbus sensors, analog voltage divider, and ESP32-S3 telemetry link.
+  </p>
+  <img
+    src="../assets/GRAPH.svg"
+    alt="Wind Turbine Component Connection and Control Map"
+    class="hero-img"
+  />
+
+</code></pre>
+</body>
+</html>
