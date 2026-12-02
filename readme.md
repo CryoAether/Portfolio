@@ -4,7 +4,7 @@
 
 ## Winds of Change Turbine Controls
 Dual-core C++ firmware and live telemetry interface for regulating generator voltage and monitoring wind turbine performance during testing.
-[Winds of Change](https://github.com/CryoAether/winds-of-change)
+[Winds of Change](https://github.com/CryoAether/windturbine-control)
 
 ## Distributed Fleet Telemetry & Streaming Pipeline
 Event-driven Python and Kafka pipeline that ingests drone telemetry, flags battery or descent faults in real time, and streams updates to a live web dashboard.
